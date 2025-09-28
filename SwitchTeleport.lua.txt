@@ -1,0 +1,12 @@
+﻿-- SwitchTeleport.lua
+local TeleportPosition = workspace:WaitForChild("TeleportTarget") -- テレポート先のPart
+local Switch = workspace:WaitForChild("Switch") -- スイッチのPart
+local ClickDetector = Switch:WaitForChild("ClickDetector") -- スイッチに入っている ClickDetector
+
+
+ClickDetector.MouseClick:Connect(function(player)
+    local character = player.Character
+    if character and character:FindFirstChild("HumanoidRootPart") then
+        character:MoveTo(TeleportPosition.Position)
+    end
+end)
